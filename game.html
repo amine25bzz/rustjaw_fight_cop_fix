@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#181310" />
+    <title>Rustjaw</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="safe">
+      <div id="game"></div>
+    </div>
+    <div id="screen" hidden inert></div>
+    <div id="ui"></div>
+    <div id="opening">
+      <div class="opening-door opening-door-left" aria-hidden="true"></div>
+      <div class="opening-door opening-door-right" aria-hidden="true"></div>
+      <div class="opening-plate">
+        <img class="opening-emblem" src="images/ui/jaw.svg" alt="" />
+        <div class="opening-wordmark">RUSTJAW</div>
+        <div class="opening-kicker">Arcade brawler</div>
+        <div class="opening-meter" aria-hidden="true"></div>
+        <div class="opening-prompt">
+          <p class="opening-status" id="opening-status" role="status">Starting Rustjaw</p>
+          <button class="opening-continue" id="opening-continue" type="button" hidden>
+            Press to continue <span aria-hidden="true">›</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      if (location.protocol === 'file:') {
+        document.addEventListener('DOMContentLoaded', function () {
+          var d = document.createElement('div');
+          d.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99;padding:12px;background:#a33;color:#fff;font:16px sans-serif;text-align:center';
+          d.textContent = 'Open the game with start.bat (or: node server.js), then go to http://localhost:8080/game.html';
+          document.body.appendChild(d);
+        });
+      }
+    </script>
+    <script src="Game.js" defer></script>
+  </body>
+</html>
